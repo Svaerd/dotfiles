@@ -1,4 +1,4 @@
-	      // This config is in the KDL format: https://kdl.dev
+// This config is in the KDL format: https://kdl.dev
 // "/-" comments out the following node.
 // Check the wiki for a full description of the configuration:
 // https://yalter.github.io/niri/Configuration:-Introduction
@@ -59,6 +59,15 @@ window-rule {
   default-floating-position x=50 y=30 relative-to="top-left"
   default-column-width { fixed 400; }
   default-window-height { fixed 250; }
+}
+
+window-rule {
+  match title=r#"elio File Chooser"#
+  open-floating true
+  open-focused false
+  // default-floating-position x=50 y=30 relative-to="top-left"
+  default-column-width { fixed 800; }
+  default-window-height { fixed 600; }
 }
 
 environment {
