@@ -11,6 +11,22 @@ workspace "communications"
 workspace "browser"
 workspace "terminal"
 
+// Add lines like this to spawn processes at startup.
+// Note that running niri as a session supports xdg-desktop-autostart,
+// which may be more convenient to use.
+// See the binds section below for more spawn examples.
+
+spawn-at-startup "syncthing --no-browser"
+spawn-at-startup "zapfast"
+spawn-at-startup "zen-browser"
+spawn-at-startup "kbuildsycoca6"
+spawn-at-startup "niri-float-sticky"
+spawn-at-startup "tldr -u"
+spawn-at-startup "warp-terminal"
+spawn-at-startup "9router -t"
+spawn-at-startup "blip"
+// spawn-at-startup "megasync &"
+
 window-rule {
     match app-id=r#"discord|vesktop"#
     open-on-workspace "communications"
@@ -336,22 +352,6 @@ layout {
         // bottom 64
     }
 }
-
-// Add lines like this to spawn processes at startup.
-// Note that running niri as a session supports xdg-desktop-autostart,
-// which may be more convenient to use.
-// See the binds section below for more spawn examples.
-
-// This line starts waybar, a commonly used bar for Wayland compositors.
-// spawn-at-startup "waybar"
-spawn-at-startup "zapzap"
-spawn-at-startup "syncthing --no-browser"
-spawn-at-startup "zen-browser"
-spawn-at-startup "kbuildsycoca6"
-spawn-at-startup "niri-float-sticky"
-spawn-at-startup "tldr -u"
-spawn-at-startup "warp-terminal"
-// spawn-at-startup "megasync &"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
