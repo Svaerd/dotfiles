@@ -1,0 +1,47 @@
+[ui]
+# show_top_bar = true # show top bar (default hidden)
+show_hidden = false # show dotfiles by default
+# start_in_grid = false # start in grid view
+grid_zoom = 1 # grid density, 0–2
+folders_first = true # mix folders and files (default true)
+default_sort = "modified" # initial sort: name, modified, or size
+
+[tabs]
+new_tab_position = "after_current"
+
+[keys]
+open_with = ["O"] # list = multiple keys
+rename = ["r", "F2"] # named keys work too
+search_files = "ctrl+f" # ctrl/alt/shift modifiers
+nav_right = [] # [] removes a default binding
+open_or_enter = ["enter", "l", "right"] # reuse keys you freed
+delete_permanently = "D" # uppercase = shifted letter
+new_tab = "t"
+close_tab = "w"
+cycle_tabs_next = "["
+cycle_tabs_previous = "]"
+page_up = "ctrl+u"
+page_down = "ctrl+d"
+
+[portal]
+terminal = "kitty"
+
+[places]
+show_devices = true # show Devices below Places
+entries = [ # replaces the pinned Places list
+  "home", # built-in Place, default icon
+  { builtin = "downloads", icon = "" },
+  { title = "Projects", path = "~/Projects/", icon = "󰚝" },
+  { title = "Lecture-materials", path = "~/Documents/ITS/lecture-materials/", icon = "󰈙" },
+  "trash",
+]
+
+[open]
+rules = [
+  { type = [
+    "text",
+    "code",
+    "config",
+  ], command = "$EDITOR", terminal = true },
+  { ext = "toml", command = "$EDITOR", terminal = true },
+]
