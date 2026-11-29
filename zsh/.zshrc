@@ -76,6 +76,9 @@ if [[ -o interactive ]]; then
     alias or='opencode run'
     alias n='nvim'
     # alias nm=`NVIM_APPNAME=nvim-MagicVim nvim`
+    alias el='ekphos ~/Documents/ITS/lecture-materials'
+    alias en='ekphos ~/Notes'
+    alias ep='ekphos ~/Projects'
 fi
 
 # Auto-Warpify
@@ -92,3 +95,41 @@ export PATH="/home/host2/.local/bin:$PATH"
 
 # opencode
 export PATH=/home/host2/.opencode/bin:$PATH
+export PATH="$HOME/.cargo/bin:$PATH"
+
+# >>> elio shell integration >>>
+elio() {
+    case "${1-}" in
+        shell|portal|-*)
+            command elio "$@"
+            return $?
+            ;;
+    esac
+
+    local arg tmp cwd status_code
+    for arg in "$@"; do
+        case "$arg" in
+            --chooser-file|--chooser-file=*)
+                command elio "$@"
+                return $?
+                ;;
+        esac
+    done
+
+    tmp="$(mktemp -t "elio-cwd.XXXXXX")" || return
+    command elio --cwd-file "$tmp" "$@"
+    status_code=$?
+
+    if [ -s "$tmp" ]; then
+        cwd="$(cat -- "$tmp")"
+        rm -f -- "$tmp"
+        if [ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && [ -d "$cwd" ]; then
+            cd -- "$cwd" || return $?
+        fi
+    else
+        rm -f -- "$tmp"
+    fi
+
+    return "$status_code"
+}
+# <<< elio shell integration <<<
