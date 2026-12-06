@@ -1,0 +1,344 @@
+# Umbriel configuration migrated from Niri
+
+[include.optional]
+files = ["/home/host2/.config/umbriel/noctalia.toml"]
+
+[general]
+show_cheatsheet = false
+focus_on_activate = true
+# 9router -t and blip already launch via ~/.config/autostart/*.desktop; niri-float-sticky is replaced by window-toggle-pinned.
+autostart = [
+    "noctalia",
+    "syncthing --no-browser",
+    "zapfast",
+    "zen-browser",
+    "kbuildsycoca6",
+    "tldr -u",
+    "warp-terminal",
+]
+
+[environment]
+QT_QPA_PLATFORMTHEME = "qt6ct"
+ELECTRON_OZONE_PLATFORM_HINT = "auto"
+QT_QPA_PLATFORM = "wayland"
+QT_WAYLAND_DISABLE_WINDOWDECORATION = "1"
+XDG_MENU_PREFIX = "arch-"
+
+[events]
+lid_close = "noctalia msg session lock-and-suspend"
+
+[output.eDP-1]
+mode = "1920x1200@60"
+scale = 1
+transform = "normal"
+position = [0, 0]
+
+[output.HDMI-A-1]
+mode = "2560x1440@60"
+scale = 1
+transform = "normal"
+position = [1200, 0]
+
+[appearance]
+prefer_no_csd = true
+corner_radius = 20
+border_width = 4
+
+[appearance.blur]
+enabled = true
+passes = 4
+radius = 4
+noise = 0.03
+saturation = 1.0
+
+[appearance.shadow]
+enabled = false
+softness = 30
+offset_x = 0
+offset_y = 5
+
+[input.keyboard]
+numlock_toggle = true
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+sensitivity = 0.2
+
+[input.mouse]
+sensitivity = 0.2
+accel_profile = "flat"
+scroll_button = "MouseMiddle"
+
+[input.focus]
+follows_mouse = "sloppy"
+follows_mouse_max_scroll = 0.0
+
+[input.cursor]
+theme = "Bibata-Modern-Ice"
+size = 24
+
+[[workspace]]
+name = "communications"
+
+[[workspace]]
+name = "browser"
+
+[[workspace]]
+name = "terminal"
+
+[layout]
+mode = "scrolling"
+gap = 10
+extent_presets = [0.33333, 0.5, 0.66667]
+
+[layout.scrolling]
+center_focused = "never"
+
+[hot_corners.top_left]
+enabled = true
+delay_ms = 500
+action = "overview-open"
+
+# Window rules
+[[window_rule]]
+opacity = 0.90
+blur = true
+blur_optimized = false
+
+[[window_rule]]
+match.app_id = "discord|vesktop"
+default_workspace = "communications"
+default_scrolling_extent = 0.7
+
+[[window_rule]]
+match.app_id = "zapfast"
+default_workspace = "communications"
+default_scrolling_extent = 0.7
+
+[[window_rule]]
+match.app_id = "zen"
+default_workspace = "browser"
+default_scrolling_extent = 1.0
+
+[[window_rule]]
+match.app_id = "^dev\\.warp\\.Warp$"
+default_workspace = "terminal"
+default_scrolling_extent = 1.0
+
+[[window_rule]]
+match.title = "Picture-in-Picture|Picture in picture"
+default_floating = true
+default_focused = false
+default_maximize = false
+default_position = { x = 50, y = 30, anchor = "top_left" }
+default_floating_size_px = { width = 400, height = 250 }
+
+[[window_rule]]
+match.title = "elio File Chooser"
+default_floating = true
+default_focused = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^at\\.yrlf\\.wl_mirror$"
+default_output = "HDMI-A-1"
+default_fullscreen = true
+
+[[window_rule]]
+match.app_id = "^dev\\.noctalia\\.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1080, height = 920 }
+
+[[window_rule]]
+match.app_id = "^dev\\.noctalia\\.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+# Layer rules
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|window-switcher)$"
+blur = true
+blur_optimized = false
+
+[keybinds]
+# Help & apps
+"Mod+Shift+slash" = "cheatsheet-toggle"
+"Mod+W" = "spawn warp-terminal"
+"Mod+Return" = { action = "spawn kitty", repeat = false }
+"Mod+D" = "spawn obsidian"
+"Mod+Z" = "spawn zen-browser"
+"Mod+E" = "spawn dolphin"
+"Mod+Escape" = { action = "spawn /home/host2/.config/umbriel/scripts/toggle-touchpad-tap.sh", repeat = false }
+"Mod+Delete" = { action = "spawn shutdown now", repeat = false }
+
+# Noctalia panels & window switcher
+"Mod+Space" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Comma" = "spawn noctalia msg settings-toggle"
+"Mod+Alt+L" = "spawn noctalia msg session lock-and-suspend"
+"Mod+semicolon" = "spawn noctalia msg panel-toggle session"
+"Mod+V" = "spawn noctalia msg panel-toggle clipboard"
+"Mod+Period" = "spawn noctalia msg panel-toggle launcher /emo"
+"Mod+N" = "spawn noctalia msg panel-toggle control-center notifications"
+"Mod+Shift+N" = "spawn noctalia msg notification-dnd-toggle"
+"Ctrl+Super+R" = "spawn sh -c 'killall ags agsv1 gjs ydotool qs quickshell; noctalia msg panel-toggle launcher'"
+"Mod+Tab" = "spawn noctalia msg window-switcher hold workspace"
+"Mod+Shift+Tab" = "spawn noctalia msg window-switcher hold workspace reverse"
+"Alt+Tab" = "spawn noctalia msg window-switcher hold all"
+
+# Audio, media & brightness
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"Shift+XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up 2", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"Shift+XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down 2", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioStop" = { action = "spawn noctalia msg media stop", allow_when_locked = true, repeat = false }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# Overview & window close
+"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Q" = { action = "window-close", repeat = false }
+
+# Focus & move
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+"Mod+H" = "window-focus-left"
+"Mod+J" = "workspace-next"
+"Mod+K" = "workspace-previous"
+"Mod+L" = "window-focus-right"
+
+"Mod+Ctrl+Left" = "column-move-left"
+"Mod+Ctrl+Down" = "window-move-down"
+"Mod+Ctrl+Up" = "window-move-up"
+"Mod+Ctrl+Right" = "column-move-right"
+"Mod+Ctrl+H" = "column-move-left"
+"Mod+Ctrl+J" = "column-move-to-workspace-next"
+"Mod+Ctrl+K" = "column-move-to-workspace-previous"
+"Mod+Ctrl+L" = "column-move-right"
+
+"Mod+Home" = "column-focus-first"
+"Mod+End" = "column-focus-last"
+"Mod+Ctrl+Home" = "column-move-to-first"
+"Mod+Ctrl+End" = "column-move-to-last"
+
+# Outputs
+"Mod+Shift+Left" = "output-focus-left"
+"Mod+Shift+Down" = "output-focus-down"
+"Mod+Shift+Up" = "output-focus-up"
+"Mod+Shift+Right" = "output-focus-right"
+"Mod+Shift+H" = "output-focus-left"
+"Mod+Shift+J" = "output-focus-down"
+"Mod+Shift+K" = "output-focus-up"
+"Mod+Shift+L" = "output-focus-right"
+
+"Mod+Shift+Ctrl+Left" = "column-move-to-output-left"
+"Mod+Shift+Ctrl+Down" = "column-move-to-output-down"
+"Mod+Shift+Ctrl+Up" = "column-move-to-output-up"
+"Mod+Shift+Ctrl+Right" = "column-move-to-output-right"
+"Mod+Shift+Ctrl+H" = "column-move-to-output-left"
+"Mod+Shift+Ctrl+J" = "column-move-to-output-down"
+"Mod+Shift+Ctrl+K" = "column-move-to-output-up"
+"Mod+Shift+Ctrl+L" = "column-move-to-output-right"
+
+# Workspaces & wheel
+"Mod+Page_Down" = "workspace-next"
+"Mod+Page_Up" = "workspace-previous"
+"Mod+U" = "workspace-next"
+"Mod+I" = "workspace-previous"
+"Mod+Ctrl+Page_Down" = "column-move-to-workspace-next"
+"Mod+Ctrl+Page_Up" = "column-move-to-workspace-previous"
+"Mod+Ctrl+U" = "column-move-to-workspace-next"
+"Mod+Ctrl+I" = "column-move-to-workspace-previous"
+"Mod+Shift+Page_Down" = "workspace-move-down"
+"Mod+Shift+Page_Up" = "workspace-move-up"
+"Mod+Shift+U" = "workspace-move-down"
+"Mod+Shift+I" = "workspace-move-up"
+
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+Ctrl+WheelDown" = { action = "column-move-to-workspace-next", cooldown_ms = 150 }
+"Mod+Ctrl+WheelUp" = { action = "column-move-to-workspace-previous", cooldown_ms = 150 }
+"Mod+WheelRight" = "window-focus-right"
+"Mod+WheelLeft" = "window-focus-left"
+"Mod+Ctrl+WheelRight" = "column-move-right"
+"Mod+Ctrl+WheelLeft" = "column-move-left"
+"Mod+Shift+WheelDown" = "window-focus-right"
+"Mod+Shift+WheelUp" = "window-focus-left"
+"Mod+Ctrl+Shift+WheelDown" = "column-move-right"
+"Mod+Ctrl+Shift+WheelUp" = "column-move-left"
+
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+5" = "workspace-switch 5"
+"Mod+6" = "workspace-switch 6"
+"Mod+7" = "workspace-switch 7"
+"Mod+8" = "workspace-switch 8"
+"Mod+9" = "workspace-switch 9"
+
+"Mod+Ctrl+1" = "column-move-to-workspace 1"
+"Mod+Ctrl+2" = "column-move-to-workspace 2"
+"Mod+Ctrl+3" = "column-move-to-workspace 3"
+"Mod+Ctrl+4" = "column-move-to-workspace 4"
+"Mod+Ctrl+5" = "column-move-to-workspace 5"
+"Mod+Ctrl+6" = "column-move-to-workspace 6"
+"Mod+Ctrl+7" = "column-move-to-workspace 7"
+"Mod+Ctrl+8" = "column-move-to-workspace 8"
+"Mod+Ctrl+9" = "column-move-to-workspace 9"
+
+"Mod+X" = { action = "spawn /home/host2/.config/umbriel/scripts/toggle-communications.sh", repeat = false }
+"Mod+Ctrl+X" = "column-move-to-workspace communications"
+"Mod+T" = "workspace-switch terminal"
+"Mod+Ctrl+T" = "column-move-to-workspace terminal"
+
+# Columns, sizing, floating, pinning, tabs
+"Mod+bracketleft" = "window-consume-or-expel-left"
+"Mod+bracketright" = "window-consume-or-expel-right"
+"Mod+Shift+Comma" = "window-consume-from-right"
+"Mod+Shift+Period" = "window-consume-or-expel-right"
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-secondary-extent"
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Ctrl+F" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+C" = "column-center"
+"Mod+Minus" = "window-modify-primary-extent -0.1"
+"Mod+Equal" = "window-modify-primary-extent +0.1"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.1"
+"Mod+Shift+Equal" = "window-modify-secondary-extent +0.1"
+"Mod+Alt+Space" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+V" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+P" = { action = "window-toggle-pinned", repeat = false }
+"Mod+Shift+W" = { action = "column-toggle-tabbed", repeat = false }
+
+# Screenshots
+"Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region --no-show-cursor", repeat = false }
+"Mod+S" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Mod+Alt+S" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+
+# Session, inhibit, power, mirror
+"Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+"Mod+Shift+E" = "session-quit"
+"Ctrl+Alt+Delete" = "session-quit"
+"Mod+Shift+P" = "dpms-off"
+"Mod+Alt+P" = { action = "spawn sh -c 'pkill -x wl-mirror || wl-mirror eDP-1'", repeat = false }
