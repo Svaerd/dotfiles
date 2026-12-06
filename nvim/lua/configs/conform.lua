@@ -1,29 +1,26 @@
--- nvChad's default (lua = stylua) plus EcoVim's formatter table. Mason picks
--- these up automatically through nvChad's mason bridge, which scans
--- conform.list_all_formatters().
+-- Mason picks these up automatically through NvChad's mason bridge, which
+-- scans conform.list_all_formatters().
 return {
   formatters_by_ft = {
-    css = { "prettierd", "prettier" },
-    graphql = { "prettierd", "prettier" },
-    hcl = { "hclfmt" },
-    html = { "prettierd", "prettier" },
-    javascript = { "biome", "prettierd", "prettier" },
-    javascriptreact = { "biome", "prettierd", "prettier" },
-    json = { "prettierd", "prettier" },
-    jsonc = { "prettierd", "prettier" },
+    bash = { "shfmt" },
+    css = { "biome", "prettier", stop_after_first = true },
+    html = { "prettier" },
+    javascript = { "biome", "prettier", stop_after_first = true },
+    javascriptreact = { "biome", "prettier", stop_after_first = true },
+    json = { "biome", "prettier", stop_after_first = true },
+    jsonc = { "biome", "prettier", stop_after_first = true },
     lua = { "stylua" },
-    markdown = { "prettierd", "prettier" },
-    python = { "isort", "black" },
-    sql = { "sql-formatter" },
-    svelte = { "prettierd", "prettier" },
-    typescript = { "biome", "prettierd", "prettier" },
-    typescriptreact = { "biome", "prettierd", "prettier" },
-    xml = { "xmlformatter" },
+    markdown = { "prettier" },
+    python = { "ruff_organize_imports", "ruff_format" },
+    sh = { "shfmt" },
+    sql = { "sqlfluff" },
+    typescript = { "biome", "prettier", stop_after_first = true },
+    typescriptreact = { "biome", "prettier", stop_after_first = true },
     yaml = { "prettier" },
   },
 
   format_on_save = {
     timeout_ms = 500,
-    lsp_fallback = true,
+    lsp_format = "fallback",
   },
 }

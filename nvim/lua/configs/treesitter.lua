@@ -1,16 +1,12 @@
--- nvim-treesitter on `main` no longer reads `ensure_installed` from opts --
--- its setup() only understands install_dir. Parsers are therefore requested
--- through the new install() API from the treesitter spec in plugins/init.lua.
---
--- Kept deliberately short: every parser compiles on first run. Add what you
--- actually open files in.
+-- Kept deliberately focused on active languages; every parser compiles on install.
 
 return {
   parsers = {
     "bash",
+    "c",
+    "cpp",
     "css",
     "dockerfile",
-    "graphql",
     "hcl",
     "html",
     "javascript",
@@ -21,13 +17,14 @@ return {
     "markdown",
     "markdown_inline",
     "printf",
-    "prisma",
+    "python",
     "query",
+    "sql",
+    "terraform",
     "tsx",
     "typescript",
     "vim",
     "vimdoc",
-    "vue",
     "yaml",
   },
 }

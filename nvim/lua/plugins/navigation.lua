@@ -1,4 +1,17 @@
 return {
+  -- Telescope with native C fuzzy sorter for faster/sharper matching.
+  {
+    "nvim-telescope/telescope.nvim",
+    dependencies = {
+      { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
+    },
+    config = function(_, opts)
+      local telescope = require "telescope"
+      telescope.setup(opts)
+      pcall(telescope.load_extension, "fzf")
+    end,
+  },
+
   -- TUI file manager opening at the current buffer. NvChad disables netrw,
   -- so this fills the hole. Requires the `yazi` binary.
   {
@@ -11,16 +24,13 @@ return {
       keymaps = { show_help = "<f1>" },
     },
     keys = {
-      { "<leader>y", "<cmd>Yazi<cr>", mode = { "n", "v" }, desc = "yazi" },
-      { "<leader>cw", "<cmd>Yazi cwd<cr>", desc = "yazi cwd" },
-      { "<c-up>", "<cmd>Yazi toggle<cr>", desc = "yazi resume" },
+      { "<leader>yy", "<cmd>Yazi<cr>", mode = { "n", "v" }, desc = "yazi current file" },
+      { "<leader>yc", "<cmd>Yazi cwd<cr>", desc = "yazi cwd" },
+      { "<leader>yr", "<cmd>Yazi toggle<cr>", desc = "yazi resume" },
     },
   },
 
-  -- Project-wide find-and-replace with a live results tree. This is the
-  -- replacement for :grep plus manual editing.
-  --
-  -- <leader>p* is free in NvChad (only <leader>pt is used, by Telescope).
+  -- Project-wide find-and-replace with a live results tree.
   {
     "MagicDuck/grug-far.nvim",
     keys = {
@@ -102,12 +112,12 @@ return {
   {
     "razak17/tailwind-fold.nvim",
     ft = { "html", "svelte", "astro", "vue", "typescriptreact" },
+    cmd = { "TailwindFoldEnable", "TailwindFoldDisable", "TailwindFoldToggle" },
     opts = { min_chars = 50 },
     dependencies = { "nvim-treesitter/nvim-treesitter" },
   },
 
-  -- Named marks with a picker on ' and `. Better than nvChad's
-  -- <leader>ma, which lists raw mark positions.
+  -- Named marks with a picker on ' and `.
   {
     "chentoast/marks.nvim",
     event = "BufEnter",
@@ -117,7 +127,8 @@ return {
   -- TODO/FIX/PERF comment navigation.
   {
     "folke/todo-comments.nvim",
-    lazy = false,
+    event = "User FilePost",
+    cmd = { "TodoTelescope", "TodoQuickFix", "TodoLocList" },
     opts = {
       signs = true,
       sign_priority = 8,
@@ -159,7 +170,7 @@ return {
     },
   },
 
-  -- s / S for flash jumps. NvChad binds neither in normal mode.
+  -- s / S for flash jumps. `;` is left alone so it keeps acting as `:`.
   {
     "folke/flash.nvim",
     event = "VeryLazy",
@@ -188,9 +199,9 @@ return {
       modes = {
         char = {
           enabled = true,
-          keys = { "f", "F", "t", "T", ";" },
+          keys = { "f", "F", "t", "T" },
           char_actions = function()
-            return { [";"] = "next", ["F"] = "left", ["f"] = "right" }
+            return { ["F"] = "left", ["f"] = "right" }
           end,
           highlight = { backdrop = false },
           jump_labels = false,
@@ -207,57 +218,50 @@ return {
     },
   },
 
-  -- Which-key already carries NvChad's entries, so only the new groups
-  -- from this config are registered here.
+  -- Merge with NvChad's opts function so base46 whichkey highlights load.
   {
     "folke/which-key.nvim",
     keys = { "<leader>", "<c-w>", '"', "'", "`", "c", "v", "g" },
     cmd = "WhichKey",
-    opts = {
-      spec = {
+    opts = function(_, opts)
+      opts.spec = opts.spec or {}
+      vim.list_extend(opts.spec, {
         -- Main groups
-        { "<leader>a", group = "ai" },
+        { "<leader>a", group = "arduino" },
         { "<leader>b", group = "buffer" },
         { "<leader>c", group = "code" },
         { "<leader>f", group = "find/telescope" },
         { "<leader>g", group = "git" },
-        { "<leader>L", group = "lsp actions" },
-        { "<leader>o", group = "opencode" },
-        { "<leader>p", group = "project" },
+        { "<leader>l", group = "lsp" },
+        { "<leader>lw", group = "workspace" },
+        { "<leader>n", group = "notifications" },
+        { "<leader>p", group = "package" },
+        { "<leader>r", group = "refactor" },
         { "<leader>t", group = "terminal" },
         { "<leader>u", group = "ui/toggles" },
+        { "<leader>x", group = "trouble" },
         { "<leader>y", group = "yazi" },
-        { "<leader>pp", group = "npm" },
-        { "<leader>r", group = "refactor" },
 
         -- Specific mappings defined elsewhere
-        { "<leader>cs", desc = "snippets" },
         { "<leader>cu", desc = "toggle symbol usage" },
         { "ga", desc = "align" },
         { "gA", desc = "align (preview)" },
-        { "<C-a>", desc = "increment" },
-        { "<C-x>", desc = "decrement" },
-        { "<leader>l", desc = "lint buffer" },
 
-        -- Existing Git mappings
-        { "<leader>gD", desc = "diffview" },
+        -- Git mappings
+        { "<leader>gD", desc = "toggle diffview" },
         { "<leader>gd", desc = "file history" },
-        { "<leader>gS", desc = "git status" },
+        { "<leader>gS", desc = "repo history" },
+        { "<leader>gf", desc = "toggle files" },
         { "<leader>gL", desc = "yank git url" },
 
         { "<leader>ft", desc = "todo comments" },
-        { "<leader>D", desc = "sqlit" },
         { "<leader>cv", desc = "tailwind values" },
-        { "<leader>?", desc = "find keymaps" },
-      },
-    },
+      })
+      return opts
+    end,
   },
 
   -- package.json version virtual text + install/update/delete.
-  --
-  -- EcoVim hung these off <leader>n, but NvChad owns <leader>n for toggling
-  -- line numbers -- that would make every <leader>n* press wait on a
-  -- timeout. Moved to <leader>pp.
   {
     "vuki656/package-info.nvim",
     event = "BufEnter package.json",
@@ -270,7 +274,7 @@ return {
     },
     keys = {
       {
-        "<leader>ppu",
+        "<leader>pu",
         function()
           require("package-info").update()
         end,
@@ -278,7 +282,7 @@ return {
         desc = "update package",
       },
       {
-        "<leader>ppi",
+        "<leader>pi",
         function()
           require("package-info").install()
         end,
@@ -286,7 +290,7 @@ return {
         desc = "install package",
       },
       {
-        "<leader>ppd",
+        "<leader>pd",
         function()
           require("package-info").delete()
         end,
@@ -294,7 +298,7 @@ return {
         desc = "delete package",
       },
       {
-        "<leader>pph",
+        "<leader>ph",
         function()
           require("package-info").hide()
         end,
@@ -302,7 +306,7 @@ return {
         desc = "hide",
       },
       {
-        "<leader>pps",
+        "<leader>ps",
         function()
           require("package-info").show()
         end,
@@ -318,56 +322,5 @@ return {
       { "<leader>cv", "<cmd>TWValues<cr>", desc = "tailwind value" },
     },
     opts = { show_unknown_classes = true },
-  },
-  {
-    "nvim-mini/mini.animate",
-    event = "VeryLazy",
-    cond = vim.g.neovide == nil,
-    opts = function(_, opts)
-      -- don't use animate when scrolling with the mouse
-      local mouse_scrolled = false
-      for _, scroll in ipairs { "Up", "Down" } do
-        local key = "<ScrollWheel" .. scroll .. ">"
-        vim.keymap.set({ "", "i" }, key, function()
-          mouse_scrolled = true
-          return key
-        end, { expr = true })
-      end
-
-      vim.api.nvim_create_autocmd("FileType", {
-        pattern = "grug-far",
-        callback = function()
-          vim.b.minianimate_disable = true
-        end,
-      })
-
-      -- schedule setting the mapping to override the default mapping from `keymaps.lua`
-      -- seems `keymaps.lua` is the last event to execute on `VeryLazy` and it overwrites it
-      vim.schedule(function()
-        vim.keymap.set("n", "<leader>ua", function()
-          vim.g.minianimate_disable = not vim.g.minianimate_disable
-          vim.notify("mini.animate " .. (vim.g.minianimate_disable and "off" or "on"), vim.log.levels.INFO)
-        end, { desc = "Toggle mini.animate" })
-      end)
-
-      local animate = require "mini.animate"
-      return vim.tbl_deep_extend("force", opts, {
-        resize = {
-          timing = animate.gen_timing.linear { duration = 50, unit = "total" },
-        },
-        scroll = {
-          timing = animate.gen_timing.linear { duration = 150, unit = "total" },
-          subscroll = animate.gen_subscroll.equal {
-            predicate = function(total_scroll)
-              if mouse_scrolled then
-                mouse_scrolled = false
-                return false
-              end
-              return total_scroll > 1
-            end,
-          },
-        },
-      })
-    end,
   },
 }

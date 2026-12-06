@@ -1,42 +1,4 @@
 return {
-  -- External linters writing into the same vim.diagnostic namespace as the
-  -- LSP, so squiggles come from one place. eslint/oxlint catch what ts_ls
-  -- does not, and vice versa.
-  --
-  -- Mason picks these up automatically through NvChad's mason bridge, which
-  -- scans lint.linters_by_ft.
-  {
-    "mfussenegger/nvim-lint",
-    event = { "BufReadPre", "BufNewFile" },
-    config = function()
-      require("lint").linters_by_ft = {
-        javascript = { "eslint_d" },
-        javascriptreact = { "eslint_d" },
-        typescript = { "eslint_d" },
-        typescriptreact = { "eslint_d" },
-        vue = { "eslint_d" },
-        svelte = { "eslint_d" },
-        python = { "pylint" },
-        dockerfile = { "hadolint" },
-        terraform = { "tflint" },
-        hcl = { "tflint" },
-      }
-    end,
-    keys = {
-      { "<leader>l", function() require("lint").try_lint() end, mode = "n", desc = "lint buffer" },
-    },
-  },
-
-  -- LSP progress bar: "LSP · Loading tsgo..." while servers start, plus
-  -- code-action and rename states. NvChad gives no feedback here at all.
-  {
-    "j-hui/fidget.nvim",
-    event = "LspAttach",
-    opts = {
-      progress = { suppress_on_insert = false },
-    },
-  },
-
   -- Annotates symbols with reference/implementation counts so you can spot
   -- dead code before deleting it.
   {
@@ -87,9 +49,30 @@ return {
     keys = {
       {
         "<leader>cu",
-        function() require("symbol-usage").toggle() end,
+        function()
+          require("symbol-usage").toggle()
+        end,
         desc = "toggle symbol usage",
       },
+    },
+  },
+
+  -- Structured diagnostics, quickfix, and location list viewer.
+  {
+    "folke/trouble.nvim",
+    cmd = "Trouble",
+    opts = {},
+    keys = {
+      { "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>", desc = "diagnostics (trouble)" },
+      { "<leader>xX", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "buffer diagnostics (trouble)" },
+      { "<leader>xs", "<cmd>Trouble symbols toggle focus=false<cr>", desc = "symbols (trouble)" },
+      {
+        "<leader>xr",
+        "<cmd>Trouble lsp toggle focus=false win.position=right<cr>",
+        desc = "LSP definitions/references (trouble)",
+      },
+      { "<leader>xq", "<cmd>Trouble qflist toggle<cr>", desc = "quickfix (trouble)" },
+      { "<leader>xl", "<cmd>Trouble loclist toggle<cr>", desc = "loclist (trouble)" },
     },
   },
 
@@ -100,6 +83,6 @@ return {
   },
 
   -- sqlit is a standalone TUI (a uv/python app), not a Neovim plugin, so it is
-  -- not declared here -- see the <leader>D mapping in lua/mappings.lua, which
+  -- not declared here -- see the <leader>td mapping in lua/mappings.lua, which
   -- just spawns it in a floating terminal.
 }
