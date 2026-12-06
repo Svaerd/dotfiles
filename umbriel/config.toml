@@ -180,7 +180,7 @@ blur_optimized = false
 "Mod+Return" = { action = "spawn kitty", repeat = false }
 "Mod+D" = "spawn obsidian"
 "Mod+Z" = "spawn zen-browser"
-"Mod+E" = "spawn dolphin"
+"Mod+E" = "spawn kitty elio"
 "Mod+Escape" = { action = "spawn /home/host2/.config/umbriel/scripts/toggle-touchpad-tap.sh", repeat = false }
 "Mod+Delete" = { action = "spawn shutdown now", repeat = false }
 
