@@ -1,0 +1,21 @@
+{
+  "imports": [
+    {
+      "name": "ponytail",
+      "source": "antigravity",
+      "importedAt": "2026-10-15T03:36:12Z",
+      "components": [
+        "skills",
+        "commands"
+      ]
+    },
+    {
+      "name": "caveman",
+      "source": "antigravity",
+      "importedAt": "2026-10-15T03:36:43Z",
+      "components": [
+        "skills"
+      ]
+    }
+  ]
+}

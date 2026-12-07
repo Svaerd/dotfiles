@@ -1,0 +1,15 @@
+{
+  "id": "a918bef5-c041-4931-aef4-5b87164deb1b",
+  "name": "android-cli-plugin/compose-preview",
+  "projectResources": {},
+  "permissionGrants": {
+    "permissionGrants": {},
+    "v2Migrated": true
+  },
+  "settings": {
+    "artifactReviewMode": "ARTIFACT_REVIEW_MODE_TURBO"
+  },
+  "sidecar": {
+    "sidecarId": "android-cli-plugin/compose-preview"
+  }
+}

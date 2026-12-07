@@ -1,0 +1,24 @@
+{
+  "id": "3b403a4e-347d-4250-8ddf-083afed1734d",
+  "name": "Jarkom-Modul-3-2026-K-11",
+  "projectResources": {
+    "resources": [
+      {
+        "gitFolder": {
+          "folderUri": "file:///home/host2/Projects/praktikum/pjarkom/Jarkom-Modul-3-2026-K-11",
+          "defaultBranch": "main"
+        }
+      }
+    ]
+  },
+  "permissionGrants": {
+    "permissionGrants": {
+      "allow": [
+        "command(gns3)"
+      ]
+    },
+    "v2Migrated": true
+  },
+  "settings": {},
+  "isWorkspaceOnly": false
+}

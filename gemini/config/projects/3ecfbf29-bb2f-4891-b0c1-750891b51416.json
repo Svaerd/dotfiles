@@ -1,0 +1,18 @@
+{
+  "id":  "3ecfbf29-bb2f-4891-b0c1-750891b51416",
+  "name":  "Futon",
+  "projectResources":  {
+    "resources":  [
+      {
+        "gitFolder":  {
+          "folderUri":  "file:///home/host2/Projects/1.%20hobby/Futon"
+        }
+      }
+    ]
+  },
+  "permissionGrants":  {
+    "v2Migrated":  true
+  },
+  "settings":  {},
+  "isWorkspaceOnly":  false
+}

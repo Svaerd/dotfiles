@@ -1,0 +1,10 @@
+{
+  "name": "commit-conventions",
+  "displayName": "Commit Conventions",
+  "description": "Enforce atomic git commits with type(scope): subject format in English across all projects.",
+  "suggestedPrompts": [
+    "Stage and commit my changes following the commit conventions",
+    "Split my current changes into atomic commits",
+    "Review my staged diff and suggest a commit message"
+  ]
+}

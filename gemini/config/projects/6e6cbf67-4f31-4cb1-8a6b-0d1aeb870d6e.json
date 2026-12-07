@@ -1,0 +1,19 @@
+{
+  "id": "6e6cbf67-4f31-4cb1-8a6b-0d1aeb870d6e",
+  "name": "kjk",
+  "projectResources": {
+    "resources": [
+      {
+        "gitFolder": {
+          "folderUri": "file:///home/host2/Documents/ITS/lecture-materials/kjk",
+          "defaultBranch": "main"
+        }
+      }
+    ]
+  },
+  "permissionGrants": {
+    "v2Migrated": true
+  },
+  "settings": {},
+  "isWorkspaceOnly": false
+}

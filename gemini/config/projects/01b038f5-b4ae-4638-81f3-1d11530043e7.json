@@ -1,0 +1,16 @@
+{
+  "id": "01b038f5-b4ae-4638-81f3-1d11530043e7",
+  "name": "Downloads",
+  "projectResources": {
+    "resources": [
+      {
+        "folderUri": "file:///home/host2/Downloads"
+      }
+    ]
+  },
+  "permissionGrants": {
+    "v2Migrated": true
+  },
+  "settings": {},
+  "isWorkspaceOnly": false
+}

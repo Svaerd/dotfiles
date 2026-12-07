@@ -1,0 +1,19 @@
+{
+  "id": "374b0966-8461-4469-bc31-1319b2561df8",
+  "name": "skills",
+  "projectResources": {
+    "resources": [
+      {
+        "gitFolder": {
+          "folderUri": "file:///home/host2/Projects/1.%20hobby/refactoring-ui-skill/skills",
+          "defaultBranch": "main"
+        }
+      }
+    ]
+  },
+  "permissionGrants": {
+    "v2Migrated": true
+  },
+  "settings": {},
+  "isWorkspaceOnly": false
+}

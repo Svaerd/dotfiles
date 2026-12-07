@@ -1,0 +1,16 @@
+{
+  "id": "489f27a4-ae5d-4d80-a3f0-468e3d6949a1",
+  "name": "cif",
+  "projectResources": {
+    "resources": [
+      {
+        "folderUri": "file:///home/host2/Projects/Lomba%2C%20activity/cif"
+      }
+    ]
+  },
+  "permissionGrants": {
+    "v2Migrated": true
+  },
+  "settings": {},
+  "isWorkspaceOnly": false
+}

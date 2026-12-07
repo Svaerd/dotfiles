@@ -1,0 +1,19 @@
+{
+  "id": "1cf6a3ba-5a8a-40c4-bf29-a56c132664e6",
+  "name": "about-me",
+  "projectResources": {
+    "resources": [
+      {
+        "gitFolder": {
+          "folderUri": "file:///home/host2/Projects/1.%20hobby/about-me",
+          "defaultBranch": "main"
+        }
+      }
+    ]
+  },
+  "permissionGrants": {
+    "v2Migrated": true
+  },
+  "settings": {},
+  "isWorkspaceOnly": false
+}

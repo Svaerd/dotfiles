@@ -1,0 +1,14 @@
+{
+  "id": "3dc5e95a-5aa9-48a6-a388-c22028f757a6",
+  "name": "swarm/swarm_board",
+  "projectResources": {},
+  "permissionGrants": {
+    "permissionGrants": {}
+  },
+  "settings": {
+    "artifactReviewMode": "ARTIFACT_REVIEW_MODE_TURBO"
+  },
+  "sidecar": {
+    "sidecarId": "swarm/swarm_board"
+  }
+}

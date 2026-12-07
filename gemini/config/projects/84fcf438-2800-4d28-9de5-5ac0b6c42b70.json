@@ -1,0 +1,19 @@
+{
+  "id":  "84fcf438-2800-4d28-9de5-5ac0b6c42b70",
+  "name":  "MidProject-Jarkom-K9",
+  "projectResources":  {
+    "resources":  [
+      {
+        "gitFolder":  {
+          "folderUri":  "file:///home/host2/Documents/ITS/lecture-materials/komdatjarkom/MidProject-Jarkom-K9",
+          "defaultBranch":  "main"
+        }
+      }
+    ]
+  },
+  "permissionGrants":  {
+    "v2Migrated":  true
+  },
+  "settings":  {},
+  "isWorkspaceOnly":  false
+}

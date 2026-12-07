@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "context7": {
+      "args": [
+        "-y",
+        "@upstash/context7-mcp"
+      ],
+      "command": "npx",
+      "disabled": false
+    },
+    "genoffice": {
+      "args": [
+        "mcp"
+      ],
+      "command": "/home/host2/.local/bin/genoffice",
+      "disabled": false
+    },
+    "sequential-thinking": {
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ],
+      "command": "npx",
+      "disabled": false
+    }
+  }
+}

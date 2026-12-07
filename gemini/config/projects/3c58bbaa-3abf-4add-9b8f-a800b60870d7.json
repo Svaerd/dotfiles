@@ -1,0 +1,19 @@
+{
+  "id": "3c58bbaa-3abf-4add-9b8f-a800b60870d7",
+  "name": "ModulPraktikum_Bab_12",
+  "projectResources": {
+    "resources": [
+      {
+        "gitFolder": {
+          "folderUri": "file:///home/host2/Documents/ITS/lecture-materials/ethack/ModulPraktikum_Bab_12",
+          "defaultBranch": "main"
+        }
+      }
+    ]
+  },
+  "permissionGrants": {
+    "v2Migrated": true
+  },
+  "settings": {},
+  "isWorkspaceOnly": false
+}

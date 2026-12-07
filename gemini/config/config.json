@@ -1,0 +1,69 @@
+{
+  "plugins": {
+    "android-cli-plugin": {
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/android-cli-plugin",
+        "marketplace": "antigravity-plugins-official",
+        "version": "1.0.16625370"
+      }
+    },
+    "context7": {
+      "installedFrom": {
+        "id": "antigravity-plugins-partners/plugin/context7",
+        "marketplace": "antigravity-plugins-partners",
+        "version": "1.0.1"
+      }
+    },
+    "gdrive": {
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/gdrive",
+        "marketplace": "antigravity-plugins-official",
+        "version": "0.0.12"
+      }
+    }
+  },
+  "sidecars": {
+    "android-cli-plugin/compose-preview": {
+      "projectId": "a918bef5-c041-4931-aef4-5b87164deb1b",
+      "schemaVersion": 1
+    },
+    "android-cli-plugin/device-hub": {
+      "projectId": "63821b9d-c395-4661-9280-2d84b920fca1",
+      "schemaVersion": 1
+    },
+    "swarm/swarm_board": {
+      "projectId": "3dc5e95a-5aa9-48a6-a388-c22028f757a6",
+      "resolvedPermissions": {},
+      "schemaVersion": 1
+    }
+  },
+  "userSettings": {
+    "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_EAGER",
+    "customThemeSeedsDark": {
+      "background": "#1a1b26",
+      "foregroundOverride": "#c0caf5",
+      "primary": "#7aa2f7"
+    },
+    "customThemeSeedsLight": {
+      "background": "#e1e2e7",
+      "foregroundOverride": "#3760bf",
+      "primary": "#2e7de9"
+    },
+    "enableTerminalSandbox": false,
+    "globalPermissionGrants": {
+      "allow": [
+        "command(ls)",
+        "command(which)",
+        "command(docker images)",
+        "command(echo)"
+      ]
+    },
+    "nonWorkspaceFileAccessPolicy": "AGENT_SETTING_POLICY_ALLOW",
+    "permissionGrantsV2Migrated": true,
+    "permissionPreset": "AGENT_PERMISSION_PRESET_TURBO",
+    "remoteControlEnabled": true,
+    "remoteControlHostname": "cachyos-x8664-stellar-cosmos",
+    "sandboxEnabledAtV2Migration": true,
+    "verboseConversationSteps": true
+  }
+}

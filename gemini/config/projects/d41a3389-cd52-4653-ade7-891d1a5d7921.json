@@ -1,0 +1,19 @@
+{
+  "id": "d41a3389-cd52-4653-ade7-891d1a5d7921",
+  "name": "kitty",
+  "projectResources": {
+    "resources": [
+      {
+        "gitFolder": {
+          "folderUri": "file:///home/host2/.dotfiles/kitty",
+          "defaultBranch": "main"
+        }
+      }
+    ]
+  },
+  "permissionGrants": {
+    "v2Migrated": true
+  },
+  "settings": {},
+  "isWorkspaceOnly": false
+}

@@ -1,0 +1,15 @@
+{
+    "userSettings": {
+    "customThemeSeedsDark": {
+        "background": "#1a1b26",
+        "foregroundOverride": "#c0caf5",
+        "primary": "#7aa2f7"
+    },
+    "customThemeSeedsLight": {
+        "background": "#e1e2e7",
+        "foregroundOverride": "#3760bf",
+        "primary": "#2e7de9"
+    },
+    "themeMode": "THEME_MODE_INHERIT"
+    }
+}

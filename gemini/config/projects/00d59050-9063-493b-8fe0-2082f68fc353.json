@@ -1,0 +1,19 @@
+{
+  "id": "00d59050-9063-493b-8fe0-2082f68fc353",
+  "name": "niri",
+  "projectResources": {
+    "resources": [
+      {
+        "gitFolder": {
+          "folderUri": "file:///home/host2/.dotfiles/niri",
+          "defaultBranch": "main"
+        }
+      }
+    ]
+  },
+  "permissionGrants": {
+    "v2Migrated": true
+  },
+  "settings": {},
+  "isWorkspaceOnly": false
+}

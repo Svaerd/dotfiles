@@ -1,0 +1,178 @@
+{
+  "clis": {
+    "gdrive": {
+      "version": 1,
+      "rules": [
+        {
+          "match": [
+            "readonly"
+          ],
+          "action": "read",
+          "idArg": 1
+        },
+        {
+          "match": [
+            "auth",
+            "status"
+          ],
+          "action": "read"
+        },
+        {
+          "match": [
+            "mutate",
+            "share"
+          ],
+          "action": "share",
+          "idArg": 0
+        },
+        {
+          "match": [
+            "mutate",
+            "remove-permission"
+          ],
+          "action": "share",
+          "idArg": 0
+        },
+        {
+          "match": [
+            "mutate",
+            "trash"
+          ],
+          "action": "delete",
+          "idArg": 0
+        },
+        {
+          "match": [
+            "mutate",
+            "empty-trash"
+          ],
+          "action": "purge",
+          "scopes": [
+            "conversation"
+          ]
+        },
+        {
+          "match": [
+            "mutate",
+            "upload"
+          ],
+          "action": "create",
+          "idFlag": "--parent"
+        },
+        {
+          "match": [
+            "mutate",
+            "mkdir"
+          ],
+          "action": "create",
+          "idFlag": "--parent"
+        },
+        {
+          "match": [
+            "mutate",
+            "create-shortcut"
+          ],
+          "action": "create",
+          "idArg": 1
+        },
+        {
+          "match": [
+            "mutate",
+            "create-shared-drive"
+          ],
+          "action": "create"
+        },
+        {
+          "match": [
+            "mutate",
+            "batch"
+          ],
+          "action": "batch",
+          "scopes": [
+            "conversation"
+          ]
+        },
+        {
+          "match": [
+            "mutate",
+            "cp"
+          ],
+          "action": "create",
+          "idFlag": "--parent"
+        },
+        {
+          "match": [
+            "mutate"
+          ],
+          "action": "write",
+          "idArg": 1
+        }
+      ],
+      "defaultGrants": [
+        "gdrive.read({\"id\":\"*\"})"
+      ],
+      "implies": {
+        "delete": [
+          "read"
+        ],
+        "share": [
+          "read"
+        ],
+        "write": [
+          "read"
+        ]
+      },
+      "describe": {
+        "read": "read Google Drive file {id}",
+        "write": "modify Google Drive file {id}",
+        "create": "create a new Google Drive file (in {id})",
+        "share": "change who can access Google Drive file {id}",
+        "delete": "delete Google Drive file {id}",
+        "purge": "permanently delete everything in the Google Drive trash",
+        "batch": "run a batch of Google Drive operations from a file, which may move, rename, trash or permanently delete any file"
+      },
+      "labels": {
+        "read": "Read Google Drive files",
+        "share": "Change who can access Google Drive files",
+        "delete": "Delete Google Drive files",
+        "create": "Create Google Drive files",
+        "write": "Modify Google Drive files",
+        "purge": "Empty the Google Drive trash",
+        "batch": "Run batches of Google Drive operations"
+      },
+      "anyResource": "Any Google Drive file",
+      "lookup": {
+        "args": [
+          "readonly",
+          "info",
+          "{id}",
+          "--json"
+        ],
+        "name": "name"
+      },
+      "knownCommands": {
+        "mutate": [
+          "add-comment",
+          "batch",
+          "cp",
+          "create-shared-drive",
+          "create-shortcut",
+          "empty-trash",
+          "mkdir",
+          "mv",
+          "remove-permission",
+          "rename",
+          "reply-comment",
+          "resolve-comment",
+          "share",
+          "star",
+          "trash",
+          "unstar",
+          "untrash",
+          "update",
+          "upload"
+        ]
+      }
+    }
+  }
+}

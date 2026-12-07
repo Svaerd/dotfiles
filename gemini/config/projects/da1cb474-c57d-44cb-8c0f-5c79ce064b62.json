@@ -1,0 +1,18 @@
+{
+  "id": "da1cb474-c57d-44cb-8c0f-5c79ce064b62",
+  "name": "datavidia11",
+  "projectResources": {
+    "resources": [
+      {
+        "gitFolder": {
+          "folderUri": "file:///home/host2/Projects/Lomba%2C%20activity/datavidia11"
+        }
+      }
+    ]
+  },
+  "permissionGrants": {
+    "v2Migrated": true
+  },
+  "settings": {},
+  "isWorkspaceOnly": false
+}

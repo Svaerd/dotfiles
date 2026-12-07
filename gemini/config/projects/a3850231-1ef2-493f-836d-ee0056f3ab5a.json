@@ -1,0 +1,19 @@
+{
+  "id":  "a3850231-1ef2-493f-836d-ee0056f3ab5a",
+  "name":  "ModulPraktikum_Bab_10_dikerjakan_rumah",
+  "projectResources":  {
+    "resources":  [
+      {
+        "gitFolder":  {
+          "folderUri":  "file:///home/host2/Documents/ITS/lecture-materials/ethack/ModulPraktikum_Bab_10_dikerjakan_rumah",
+          "defaultBranch":  "main"
+        }
+      }
+    ]
+  },
+  "permissionGrants":  {
+    "v2Migrated":  true
+  },
+  "settings":  {},
+  "isWorkspaceOnly":  false
+}

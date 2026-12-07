@@ -1,0 +1,11 @@
+{
+  "name": "agentic-commands",
+  "displayName": "Agentic Workflow Commands",
+  "description": "Slash-style engineering workflow skills imported from OpenCode (spec, plan, build, test, review, simplify, constraints, ship, webperf).",
+  "version": "1.0.0",
+  "suggestedPrompts": [
+    "Run the /spec and /plan workflow for a new feature",
+    "Run /review on my current git diff",
+    "Run the /ship pre-launch review fan-out"
+  ]
+}

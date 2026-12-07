@@ -1,0 +1,11 @@
+{
+  "id":  "9daa905d-fb01-40dd-8dc6-15b0ad926c61",
+  "name":  "/home/host2",
+  "projectResources":  {
+    "resources":  [
+      {
+        "folderUri":  "file:///home/host2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "61e2acb9-018e-4d05-abd1-0c969c749700",
+  "name": "umbriel",
+  "projectResources": {
+    "resources": [
+      {
+        "folderUri": "file:///home/host2/.config/umbriel"
+      }
+    ]
+  },
+  "permissionGrants": {
+    "v2Migrated": true
+  },
+  "settings": {},
+  "isWorkspaceOnly": false
+}

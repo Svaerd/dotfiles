@@ -1,0 +1,19 @@
+{
+  "id": "b0e883b5-f642-43f8-bea9-a8dd548d3ac8",
+  "name": "seb-linux",
+  "projectResources": {
+    "resources": [
+      {
+        "gitFolder": {
+          "folderUri": "file:///home/host2/Projects/1.%20hobby/NSEB/seb-linux",
+          "defaultBranch": "main"
+        }
+      }
+    ]
+  },
+  "permissionGrants": {
+    "v2Migrated": true
+  },
+  "settings": {},
+  "isWorkspaceOnly": false
+}
