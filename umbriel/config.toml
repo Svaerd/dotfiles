@@ -5,7 +5,7 @@ files = ["/home/host2/.config/umbriel/noctalia.toml"]
 
 [general]
 show_cheatsheet = false
-focus_on_activate = true
+focus_on_activate = false
 # 9router -t and blip already launch via ~/.config/autostart/*.desktop; niri-float-sticky is replaced by window-toggle-pinned.
 autostart = [
     "noctalia",
@@ -15,6 +15,7 @@ autostart = [
     "kbuildsycoca6",
     "tldr -u",
     "warp-terminal",
+    "rustcord"
 ]
 
 [environment]
@@ -107,7 +108,7 @@ blur = true
 blur_optimized = false
 
 [[window_rule]]
-match.app_id = "discord|vesktop"
+match.app_id = "discord|rustcord|vesktop"
 default_workspace = "communications"
 default_scrolling_extent = 0.7
 
@@ -120,6 +121,7 @@ default_scrolling_extent = 0.7
 match.app_id = "zen"
 default_workspace = "browser"
 default_scrolling_extent = 1.0
+focus_on_activate = true
 
 [[window_rule]]
 match.app_id = "^dev\\.warp\\.Warp$"
@@ -185,7 +187,7 @@ blur_optimized = false
 "Mod+Delete" = { action = "spawn shutdown now", repeat = false }
 
 # Noctalia panels & window switcher
-"Mod+Space" = "spawn noctalia msg panel-toggle launcher"
+"Mod" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Comma" = "spawn noctalia msg settings-toggle"
 "Mod+Alt+L" = "spawn noctalia msg session lock-and-suspend"
 "Mod+semicolon" = "spawn noctalia msg panel-toggle session"
@@ -342,3 +344,9 @@ blur_optimized = false
 "Ctrl+Alt+Delete" = "session-quit"
 "Mod+Shift+P" = "dpms-off"
 "Mod+Alt+P" = { action = "spawn sh -c 'pkill -x wl-mirror || wl-mirror eDP-1'", repeat = false }
+
+# Scratchpad
+"Mod+Shift+Space" = "window-move-to-scratchpad"
+"Mod+Space" = "scratchpad-toggle"
+"Mod+Ctrl+Space" = "window-restore-from-scratchpad"
+# "Mod+Tab" = "scratchpad-focus-next"
