@@ -126,6 +126,11 @@ map("n", "<leader>ua", function()
   vim.notify("Autopairs " .. (np.state.disabled and "OFF" or "ON"))
 end, { desc = "Toggle autopairs" })
 
+map("n", "<leader>uA", function()
+  vim.g.minianimate_disable = not vim.g.minianimate_disable
+  vim.notify("Mini Animate " .. (vim.g.minianimate_disable and "OFF" or "ON"))
+end, { desc = "Toggle mini animate" })
+
 map("n", "<leader>ub", function()
   local current = vim.o.background
   vim.o.background = (current == "dark") and "light" or "dark"
