@@ -27,6 +27,11 @@
   ],
   "shell": "/bin/zsh",
   "mcp": {
+    "sebapi": {
+      "type": "local",
+      "command": ["/home/host2/.local/bin/sebapi-mcp"],
+      "enabled": true,
+    },
     "Neon": {
       "type": "remote",
       "url": "https://mcp.neon.tech/mcp",
