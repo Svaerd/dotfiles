@@ -23,6 +23,11 @@ setopt SHARE_HISTORY
 
 # Interactive session configuration
 if [[ -o interactive ]]; then
+    # Completions
+    autoload -Uz compinit && compinit
+    zstyle ':completion:*' menu select
+    zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+
     # No greeting
     unsetopt zsh_greeting 2>/dev/null
     fastfetch
@@ -133,3 +138,8 @@ elio() {
     return "$status_code"
 }
 # <<< elio shell integration <<<
+
+if [[ -o interactive ]]; then
+    source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+    source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+fi
