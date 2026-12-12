@@ -3,6 +3,9 @@
 [include.optional]
 files = ["/home/host2/.config/umbriel/noctalia.toml"]
 
+[include]
+files = ["/home/host2/.config/umbriel/outputs.toml"]
+
 [general]
 show_cheatsheet = false
 focus_on_activate = false
@@ -34,11 +37,11 @@ scale = 1
 transform = "normal"
 position = [0, 0]
 
-[output.HDMI-A-1]
-mode = "2560x1440@60"
-scale = 1
-transform = "normal"
-position = [1200, 0]
+# [output.HDMI-A-1]
+# mode = "2560x1440@60"
+# scale = 1
+# transform = "normal"
+# position = [1200, 0]
 
 [appearance]
 prefer_no_csd = true
