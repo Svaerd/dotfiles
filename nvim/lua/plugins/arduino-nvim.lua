@@ -16,7 +16,7 @@ return {
     require("Arduino-Nvim").setup(opts)
 
     -- Arduino-Nvim's remap.lua overwrites global <Esc>; restore NvChad's :noh
-    -- while keeping floating window dismissal.
+    -- and multicursor clear while keeping floating window dismissal.
     vim.keymap.set("n", "<Esc>", function()
       for _, win in ipairs(vim.api.nvim_list_wins()) do
         if vim.api.nvim_win_get_config(win).relative == "editor" then
@@ -24,7 +24,8 @@ return {
         end
       end
       vim.cmd "noh"
-    end, { desc = "Close floats and clear highlights" })
+      vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace "nvim.multicursor", 0, -1)
+    end, { desc = "Close floats, clear highlights and multicursors" })
 
     local arduino_maps = {
       { "<leader>ab", "<cmd>InoSelectBoard<CR>", "Select Arduino board" },

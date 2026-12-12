@@ -39,6 +39,12 @@ map("n", "U", "<cmd>Undotree<CR>", { desc = "Toggle undotree" })
 map("n", ";", ":", { desc = "CMD enter command mode" })
 map("i", "jk", "<ESC>", { desc = "Escape insert mode" })
 
+local mc_ns = vim.api.nvim_create_namespace "nvim.multicursor"
+map("n", "<Esc>", function()
+  vim.cmd "noh"
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "Clear highlights and multicursors" })
+
 -------------------------------------------------------------------------------
 -- EDITING & YANK/PASTE BEHAVIOR
 -------------------------------------------------------------------------------
