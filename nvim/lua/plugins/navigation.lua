@@ -5,6 +5,21 @@ return {
     dependencies = {
       { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
     },
+    opts = {
+      defaults = {
+        layout_strategy = "flex",
+        layout_config = {
+          flex = {
+            flip_columns = 120,
+          },
+          vertical = {
+            prompt_position = "top",
+            mirror = true,
+            preview_cutoff = 25,
+          },
+        },
+      },
+    },
     config = function(_, opts)
       local telescope = require "telescope"
       telescope.setup(opts)
