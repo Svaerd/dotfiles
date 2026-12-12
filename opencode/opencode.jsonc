@@ -17,13 +17,22 @@
         },
       },
     },
+    "9router": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "9Router",
+      "options": {
+        "baseURL": "http://localhost:20128/v1",
+        "apiKey": "{env:OPENCODE_9ROUTER_API_KEY}",
+      },
+    },
   },
   "plugins": [
     "@slkiser/opencode-quota@latest",
     "@dietrichgebert/ponytail",
-    "./plugins/caveman/plugin.js",
+    "./plugins/caveman",
     "opencode-antigravity-auth@2.1.1",
     "@warp-dot-dev/opencode-warp",
+    "@vheins/opencode-9router@latest",
   ],
   "shell": "/bin/zsh",
   "mcp": {
